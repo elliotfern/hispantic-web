@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Si ya estás dentro de /public, no hacer nada
+RewriteRule ^public/ - [L]
+
+# Redirigir TODO a /public
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
